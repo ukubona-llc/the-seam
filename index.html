@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Seam — Ukubona Roundtable, Session III</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0910; --surface:#14121c; --surface2:#1c1928;
+    --text:#eae6f3; --dim:#9891a8; --faint:#6b6478;
+    --amber:#e2a33f; --amber-dim:rgba(226,163,63,.12);
+    --violet:#a48ef0; --violet-dim:rgba(164,142,240,.12);
+    --border:rgba(164,142,240,.16); --border-strong:rgba(226,163,63,.4);
+    --teal:#4fc3ad; --teal-dim:rgba(79,195,173,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:56px 24px 80px;}
+  .eyebrow{
+    font-family:'DM Mono',monospace; font-size:.68rem; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--amber); margin-bottom:14px;
+  }
+  h1{
+    font-family:'DM Serif Display',serif; font-weight:400;
+    font-size:clamp(2rem,5.5vw,3.2rem); line-height:1.1; margin-bottom:18px;
+  }
+  h1 em{font-style:italic;color:var(--violet);}
+  .lede{
+    font-size:1.08rem; color:var(--dim); max-width:640px; margin-bottom:8px;
+  }
+  .lede strong{color:var(--text);}
+  .meta{
+    font-family:'DM Mono',monospace; font-size:.72rem; color:var(--faint);
+    margin:20px 0 40px; letter-spacing:.03em;
+  }
+
+  .thesis{
+    border-left:3px solid var(--amber); background:var(--amber-dim);
+    padding:20px 24px; border-radius:0 8px 8px 0; margin-bottom:48px;
+    font-family:'DM Serif Display',serif; font-style:italic; font-size:1.2rem;
+    color:var(--text); line-height:1.5;
+  }
+
+  section{margin-bottom:52px;}
+  .tag{
+    display:inline-block; font-family:'DM Mono',monospace; font-size:.62rem;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--violet);
+    border:1px solid var(--border-strong); background:var(--violet-dim);
+    padding:3px 9px; border-radius:20px; margin-bottom:14px;
+  }
+  h2{
+    font-family:'DM Serif Display',serif; font-weight:400; font-size:1.55rem;
+    margin-bottom:14px; color:var(--text);
+  }
+  h2 em{color:var(--amber); font-style:italic;}
+  p{color:var(--dim); margin-bottom:14px; font-size:1rem;}
+  p strong{color:var(--text); font-weight:600;}
+  p em{color:var(--amber); font-style:italic;}
+
+  .quote{
+    border-left:2px solid var(--border); background:var(--surface);
+    padding:16px 20px; border-radius:0 6px 6px 0; margin:18px 0;
+    font-size:.94rem; color:var(--text); line-height:1.65;
+  }
+  .quote cite{
+    display:block; margin-top:10px; font-family:'DM Mono',monospace;
+    font-size:.65rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--faint); font-style:normal;
+  }
+  .quote.teal{border-left-color:var(--teal); background:var(--teal-dim);}
+  .quote.violet{border-left-color:var(--violet); background:var(--violet-dim);}
+  .quote.amber{border-left-color:var(--amber); background:var(--amber-dim);}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:20px 0;}
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:8px;
+    padding:18px 20px;
+  }
+  .card h3{
+    font-family:'DM Mono',monospace; font-size:.68rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--amber); margin-bottom:8px;
+  }
+  .card p{font-size:.9rem; margin-bottom:0; color:var(--dim);}
+
+  .chain{display:flex; flex-direction:column; margin:20px 0;}
+  .step{display:flex; gap:14px; position:relative;}
+  .step::before{
+    content:''; position:absolute; left:15px; top:32px; bottom:-6px;
+    width:1px; background:var(--border);
+  }
+  .step:last-child::before{display:none;}
+  .num{
+    width:32px;height:32px;border-radius:50%; background:var(--surface2);
+    border:1px solid var(--border-strong); display:flex; align-items:center;
+    justify-content:center; font-family:'DM Mono',monospace; font-size:.7rem;
+    color:var(--amber); flex-shrink:0; z-index:1;
+  }
+  .step-body{padding:2px 0 22px;}
+  .step-body h4{font-family:'DM Sans',sans-serif; font-weight:600; font-size:1rem; color:var(--text); margin-bottom:4px;}
+  .step-body p{font-size:.92rem; margin-bottom:0;}
+
+  .media{
+    margin:22px 0; border-radius:10px; overflow:hidden;
+    border:1px solid var(--border); background:#000;
+  }
+  .media-frame{position:relative; padding-top:56.25%; height:0;}
+  .media-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .media-cap{
+    font-family:'DM Mono',monospace; font-size:.68rem; color:var(--faint);
+    padding:10px 14px; background:var(--surface); letter-spacing:.02em;
+    border-top:1px solid var(--border);
+  }
+  .media-cap strong{color:var(--dim);}
+
+  .seam-list{list-style:none; margin:16px 0;}
+  .seam-list li{
+    padding-left:20px; position:relative; margin-bottom:10px; color:var(--dim); font-size:.95rem;
+  }
+  .seam-list li::before{
+    content:'→'; position:absolute; left:0; color:var(--amber);
+  }
+
+  .divider{height:1px; background:var(--border); margin:44px 0;}
+
+  footer{
+    font-family:'DM Mono',monospace; font-size:.65rem; color:var(--faint);
+    letter-spacing:.08em; display:flex; justify-content:space-between;
+    padding-top:20px; border-top:1px solid var(--border);
+  }
+
+  @media(max-width:640px){
+    .grid2{grid-template-columns:1fr;}
+    .wrap{padding:40px 16px 60px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Ukubona LLC · Roundtable Session III · Kampala 2026</div>
+  <h1>The seam where the<br><em>cheap thing</em> runs out</h1>
+  <p class="lede">A name, a label, a loss function, a search-space spec — something portable keeps getting passed around as if it carries the expensive thing with it. It doesn't. <strong>The expensive thing gets rebuilt locally, every time, from scratch.</strong></p>
+  <p class="meta">football / Marx / weight matrices / Busoga naming / Hassabis's five conditions — three documents, one seam</p>
+
+  <div class="thesis">
+    "Zubimendi doesn't inherit Rodri's eigenspace by being handed the word <em>Spanish</em>. The grandson doesn't inherit his grandfather's warmth; he inherits a name that causes his grandmother to re-run her own already-trained warmth. A model doesn't inherit ground truth by inheriting a loss function — it has to build latent structure that happens to correlate with the world, which is the identical machinery that lets it confidently generate structure that doesn't."
+  </div>
+
+  <section>
+    <span class="tag">I · Eigenmode ≠ discovery</span>
+    <h2>The operator was doing the work all along</h2>
+    <p>An eigenmode is only invariant <strong>relative to an operator</strong>. <em>Av = λv</em> holds for a specific A — change the game (no offside, futsal, different scoring) and the same tactical vector stops being an eigenvector at all. "Compression discovers eigenmodes" is true only as compression relative to a specific, historically contingent A. That crack is what makes the Marx move land.</p>
+    <div class="quote violet">
+      Marx doesn't describe abstract labor as sitting latent in feudal practice, waiting for a compressor good enough to find it. A weaver's labor and a blacksmith's labor aren't secretly commensurable-but-undiscovered before generalized exchange — they're genuinely incommensurable, because there's no A yet that would make comparing them meaningful. <strong>The market doesn't compress a hidden invariant out of feudal production; it builds the operator</strong> — universal exchangeability — that makes "abstract labor" exist as a measurable quantity for the first time.
+      <cite>Roundtable · on why Marx keeps reaching for "phantom-like," not "hidden"</cite>
+    </div>
+    <p>Not compression-that-discovers. Compression-that-constructs-its-own-eigenspace. And that object is the same one already running under a different name on the Jacobian Spine tab: an eigenmode of a dynamical system is technically an eigenvector of the Jacobian at a fixed point. <em>Which A</em> and <em>which J</em> are one question wearing two hats.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <span class="tag">II · Weight-sharing, corrected</span>
+    <h2>Not shared weights — a <em>re-pointed key</em></h2>
+    <p>The Busoga naming document reaches for "parameter-sharing across attention heads." Wrong analogue, and the mismatch costs the argument something real: actual weight-sharing means the same tensor produces the <strong>same output</strong> for the same input, wherever it's called.</p>
+    <div class="quote teal">
+      Grandmother says "husband." Father says "my father." Same token, same grandson, <strong>divergent output</strong> depending entirely on who's doing the retrieving. Shared parameters predict convergence. What's actually happening predicts, and gets, divergence. So what's portable is <em>the key</em>, not the weights. Nobody's weights move; a pointer gets reassigned, and each already-trained function body fires on its own account.
+      <cite>Roundtable · on the Busoga case</cite>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Pope → new name, old role</h3>
+        <p>A new pope takes a new name and inherits a population's pre-trained deference circuitry wholesale. Old role, new person — the name changes to paper over the seam.</p>
+      </div>
+      <div class="card">
+        <h3>Busoga → old name, new role</h3>
+        <p>The naming convention keeps the old name and re-points it at a new bearer. Old name, new person — the role reactivates without anybody's underlying weights moving at all.</p>
+      </div>
+    </div>
+    <p>Same binding problem, opposite direction — and the two tabs of the grid that already contain both halves don't currently point at each other.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <span class="tag">III · The two missing Hassabis conditions</span>
+    <h2>Why <em>I</em> and <em>III</em> don't make the checklist — for opposite reasons</h2>
+    <p>Massive discretizable search space (II), abundant high-quality data (IV), unambiguous objective (V) — the three you'd screen a candidate problem against. Tensor/Cartesian substrate (I) and latent space (III) are missing, but not for the same reason.</p>
+    <div class="chain">
+      <div class="step">
+        <div class="num">I</div>
+        <div class="step-body">
+          <h4>Absent because it's presupposed</h4>
+          <p>You can't ask whether a search space is big without first assuming the domain is written down as coordinates at all — a dense, differentiable geometry, not just notation. Chess has had algebraic notation for centuries; that isn't the same as a coordinate space the pipeline can differentiate through. It's a dependency baked silently into II, not a fifth free-standing check.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">III</div>
+        <div class="step-body">
+          <h4>Absent because it isn't a property of the task</h4>
+          <p>It's a property of whatever the trained model ends up learning — unevaluable until after you've already spent the engineering effort the checklist exists to gate. There's no tensor for what a good poem is optimizing, which is why "write a good poem" fails before it ever reaches "is the search space big."</p>
+        </div>
+      </div>
+    </div>
+    <div class="quote amber">
+      Latent space is what turns IV into more than a lookup table — it's what lets the system interpolate to configurations it never observed, because nearby points in embedding space correspond to genuinely similar real ones. That capacity is also, not incidentally, <strong>the entire mechanism of hallucination</strong>. Generalization and confabulation are the same operation — project into latent space, decode — scored as success in one region and failure in another, with no seam drawn between them in advance.
+      <cite>Roundtable · on position III</cite>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <span class="tag">IV · The testimony cadence</span>
+    <h2>I(sus) → I → I⁷ — arrival that refuses to close</h2>
+    <p>From the Ludwig thread: the bass walks IV–iii–ii–I–vii while the upper structure holds IV–vii7♭5–III7–I(sus)–I–I7. The bass says <em>keep walking</em>; the upper voice says <em>wait, look, maybe, yes, but</em>. Arrival becomes anticipation the instant the added ♭7 lands — the decision has been made, the event has been appended, and the next testimony can begin.</p>
+    <div class="media">
+      <div class="media-frame">
+        <iframe src="https://www.youtube.com/embed/9sE5kEnitqE?start=52&rel=0" title="CeCe Winans — Goodness of God (Official Video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="media-cap"><strong>CeCe Winans — "Goodness of God"</strong> · cued near the first chorus, where I(sus) resolves and immediately reopens · timestamp is an approximate listening cue, not a claimed downbeat</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <span class="tag">V · The one seam under all three documents</span>
+    <h2>What's actually being claimed</h2>
+    <ul class="seam-list">
+      <li>Football: La Masia has to re-run the whole compression on Zubimendi. The word "Spanish" transfers nothing by itself.</li>
+      <li>Busoga: the grandson inherits a name, not warmth. The name causes the grandmother's own already-trained circuit to refire.</li>
+      <li>Machine learning: a loss function transfers an objective, not ground truth. The model still has to build latent structure that correlates with the world — the identical machinery that lets it confidently generate structure that doesn't.</li>
+    </ul>
+    <p>An empirical seam, not a metaphysical one — and there's no principled reason to think this generation of compressor is the one that finally swallows all the residue the last one couldn't reach.</p>
+  </section>
+
+  <footer>
+    <span>Ukubona LLC · Kampala</span>
+    <span>Session III · joined, not built</span>
+  </footer>
+
+</div>
+</body>
+</html>
